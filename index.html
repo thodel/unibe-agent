@@ -127,6 +127,7 @@ footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--line);
     <li><a href="#erste-aufgabe">Die erste Aufgabe</a></li>
     <li><a href="#alltag">Stoppen, starten, aktualisieren</a></li>
     <li><a href="#probleme">Wenn etwas nicht klappt</a></li>
+    <li><a href="#skills">Skills: zusätzliche Fähigkeiten</a></li>
   </ol>
 </nav>
 
@@ -387,6 +388,25 @@ curl.exe -fsSLO https://thodel.github.io/unibe-agent/compose.yaml</code></pre>
   </tbody>
 </table>
 </div>
+
+<h2 id="skills"><span class="num">13</span>Skills: zusätzliche Fähigkeiten</h2>
+<p>Ein Skill ist ein Ordner mit einer Anleitung (<code>SKILL.md</code>) und manchmal Vorlagen oder kleinen Skripten. Er bringt dem Agenten eine bestimmte Arbeit bei, etwa einen Brief im Corporate Design der Uni Bern zu setzen. Skills sind nicht Teil der Grundinstallation: Du lädst nur, was du brauchst. Der Agent liest sie zu Beginn jedes Gesprächs; neu starten ist nicht nötig.</p>
+<!-- skills:start -->
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Skill</th><th>Was er kann</th><th>Laden</th></tr></thead>
+  <tbody>
+    <tr><td><strong>unibe-ci</strong><br><small>Stand 2026-11-13</small></td><td>Erstellt Word-Dokumente (.docx) im Corporate Design der Universität Bern – Briefe und Berichte mit UniBE-Logo, Absender- und Empfängerblock, UB-Formatvorlagen (Arial 10 pt) und Fusszeile. Verwenden, sobald ein Brief, Antrag, Bericht, Gesuch, eine Stellungnahme oder ein anderes Word-Dokument für die Universität Bern, ein Institut, das Walter Benjamin Kolleg oder die Digital Humanities entstehen soll, oder wenn nach &quot;UniBE-Vorlage&quot;, &quot;CI der Uni Bern&quot; oder &quot;Corporate Design&quot; gefragt wird. Liefert auch Farben und Logos für andere Formate.</td><td><a href="skills/unibe-ci.zip" download>unibe-ci.zip</a> (107 KB)<br><code>unibe-agent skill install unibe-ci</code></td></tr>
+  </tbody>
+</table>
+</div>
+<!-- skills:end -->
+<h3>So installierst du einen Skill</h3>
+<ul>
+  <li><strong>Mit der App «UniBE Agent»:</strong> im Terminal <code>unibe-agent skill install NAME</code>, zum Beispiel <code>unibe-agent skill install unibe-ci</code>. <code>unibe-agent skill list</code> zeigt, was installiert und was verfügbar ist; <code>unibe-agent skill remove NAME</code> entfernt einen Skill wieder. Der Befehl prüft die Prüfsumme der heruntergeladenen Datei.</li>
+  <li><strong>Mit dieser Anleitung (eigene <code>compose.yaml</code>):</strong> Zip herunterladen, entpacken und den Ordner nach <code>unibe-agent/openhands-daten/skills/</code> kopieren (den Ordner <code>skills</code> bei Bedarf anlegen). Danach ein neues Gespräch beginnen.</li>
+</ul>
+<p>Ein Skill gibt dem Agenten Anweisungen und kann Skripte mitbringen, die er ausführt. Installiere nur Skills, deren Quelle du kennst.</p>
 
 <footer>
   <p>Stand: 15. Oktober 2026 · OpenHands 1.27.1 · Modell <code>qwen3.8-27b</code> auf GPUStack der Universität Bern.</p>
