@@ -8,5 +8,17 @@
       "sha256": "555b479e59c63d3f80356e1118de66cf17d668b9479aade75b14051d6ff079c2",
       "size": 109995
     }
+  ],
+  "programs": [
+    {
+      "name": "live-notes",
+      "kind": "Programm",
+      "description": "Nimmt Sitzungen und Gespräche am Mac auf, lässt das Gesprochene auf GPUStack der Universität Bern erkennen (Deutsch, Englisch, Französisch) und schlägt laufend Notizen, ein Protokoll und Todos vor. Eigenes Fenster; gespeichert wird nur auf dem Mac.",
+      "version": "0.1.0",
+      "platform": "macOS 13 oder neuer (Apple Silicon und Intel)",
+      "zip": "../addons/live-notes-0.1.0.zip",
+      "sha256": "7b10e48e7ee348bd631b6036a45889b6c4d016915e6c6596132dace634d6a34b",
+      "size": 2710081
+    }
   ]
 }

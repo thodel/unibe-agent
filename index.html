@@ -128,6 +128,7 @@ footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--line);
     <li><a href="#alltag">Stoppen, starten, aktualisieren</a></li>
     <li><a href="#probleme">Wenn etwas nicht klappt</a></li>
     <li><a href="#skills">Skills: zusätzliche Fähigkeiten</a></li>
+    <li><a href="#erweiterungen">Erweiterungen: eigene Programme</a></li>
   </ol>
 </nav>
 
@@ -407,6 +408,25 @@ curl.exe -fsSLO https://thodel.github.io/unibe-agent/compose.yaml</code></pre>
   <li><strong>Mit dieser Anleitung (eigene <code>compose.yaml</code>):</strong> Zip herunterladen, entpacken und den Ordner nach <code>unibe-agent/openhands-daten/skills/</code> kopieren (den Ordner <code>skills</code> bei Bedarf anlegen). Danach ein neues Gespräch beginnen.</li>
 </ul>
 <p>Ein Skill gibt dem Agenten Anweisungen und kann Skripte mitbringen, die er ausführt. Installiere nur Skills, deren Quelle du kennst.</p>
+
+<h2 id="erweiterungen"><span class="num">14</span>Erweiterungen: eigene Programme</h2>
+<p>Eine Erweiterung ist ein eigenes Programm, das neben dem Agenten auf deinem Mac läuft und denselben Zugang zu GPUStack nutzt. Wie die Skills ist sie nicht Teil der Grundinstallation.</p>
+<!-- programs:start -->
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Programm</th><th>Was es kann</th><th>Installieren</th></tr></thead>
+  <tbody>
+    <tr><td><strong>live-notes</strong><br><small>Fassung 0.1.0</small></td><td>Nimmt Sitzungen und Gespräche am Mac auf, lässt das Gesprochene auf GPUStack der Universität Bern erkennen (Deutsch, Englisch, Französisch) und schlägt laufend Notizen, ein Protokoll und Todos vor. Eigenes Fenster; gespeichert wird nur auf dem Mac.<br><small>macOS 13 oder neuer (Apple Silicon und Intel)</small></td><td><code>unibe-agent addon install live-notes</code><br><small>Paket: <a href="addons/live-notes-0.1.0.zip">live-notes-0.1.0.zip</a> (2.7 MB), SHA-256 <code>7b10e48e7ee3…</code></small></td></tr>
+  </tbody>
+</table>
+</div>
+<!-- programs:end -->
+<h3>So installierst du eine Erweiterung</h3>
+<ul>
+  <li><strong>Mit der App «UniBE Agent»:</strong> im Terminal <code>unibe-agent addon install NAME</code>, zum Beispiel <code>unibe-agent addon install live-notes</code>. Der Befehl lädt das Paket, prüft die Prüfsumme und richtet das Programm ein; danach liegt es in deinem Ordner <em>Programme</em> (<code>~/Applications</code>). <code>unibe-agent addon list</code> zeigt, was installiert und was verfügbar ist; <code>unibe-agent addon remove NAME</code> entfernt das Programm wieder, deine Aufnahmen und Protokolle bleiben (löschen mit <code>--delete-data</code>).</li>
+  <li><strong>Ohne die App:</strong> Lade das Paket <em>im Terminal</em> herunter, nicht im Browser. Ein im Browser geladenes Programm hält macOS an, weil es nicht bei Apple registriert ist. Entpacke es und starte darin <code>./install.sh</code> mit einem Zielordner. Die Datei <code>README.txt</code> im Paket beschreibt die Schritte.</li>
+</ul>
+<p>live-notes braucht den GPUStack-Schlüssel (siehe Abschnitt 5) und eine VPN-Verbindung. Beim ersten Aufnehmen fragt macOS, ob das Programm das Mikrofon benutzen darf.</p>
 
 <footer>
   <p>Stand: 15. Oktober 2026 · OpenHands 1.27.1 · Modell <code>qwen3.8-27b</code> auf GPUStack der Universität Bern.</p>
