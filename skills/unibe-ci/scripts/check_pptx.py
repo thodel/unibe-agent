@@ -10,15 +10,19 @@ def boxes(xml):
         if ph:
             t=re.search(r'type="(\w+)"',ph.group(1)); i=re.search(r'idx="(\d+)"',ph.group(1))
             key=(t.group(1) if t else "body" if i else "obj", i.group(1) if i else "0")
-        xf=re.search(r'<p:spPr>\s*<a:xfrm[^>]*>\s*<a:off x="(-?\d+)" y="(-?\d+)"/>\s*<a:ext cx="(\d+)" cy="(\d+)"',sp)
+        xf=None
+        m=re.search(r'<p:spPr>\s*<a:xfrm[^>]*>(.*?)</a:xfrm>',sp,re.S)
+        if m:
+            o=re.search(r'<a:off x="(-?\d+)" y="(-?\d+)"',m.group(1)); e=re.search(r'<a:ext cx="(\d+)" cy="(\d+)"',m.group(1))
+            xf=((o.groups() if o else (None,None))+(e.groups() if e else (None,None)))
         txt=[ "".join(re.findall(r'<a:t>([^<]*)</a:t>',p)) for p in re.findall(r'<a:p>.*?</a:p>',sp,re.S)]
-        yield key,(tuple(map(int,xf.groups())) if xf else None),[t for t in txt if t.strip()],sp
+        yield key,(tuple(None if v is None else int(v) for v in xf) if xf else None),[t for t in txt if t.strip()],sp
 def layout_geo(z,slide):
     rel=z.read(f"ppt/slides/_rels/{slide}.xml.rels").decode()
     lay=re.search(r'Target="\.\./slideLayouts/([^"]+)"',rel).group(1)
     g={}; fs={}
     for key,xf,_,sp in boxes(z.read("ppt/slideLayouts/"+lay).decode()):
-        if key and xf: g[key]=xf; g[("any",key[1])]=xf
+        if key and xf and None not in xf: g[key]=xf; g[("any",key[1])]=xf
         m=re.search(r'<a:lvl1pPr.*?sz="(\d+)"',sp,re.S) or re.search(r'<a:defRPr[^>]*sz="(\d+)"',sp) or re.search(r'<a:rPr[^>]*sz="(\d+)"',sp)
         if key and m: fs[key]=fs[("any",key[1])]=int(m.group(1))/100
     return lay,g,fs
@@ -32,15 +36,23 @@ def main(path):
     for n,rid in enumerate(order,1):
         s=rels[rid]; xml=z.read(f"ppt/slides/{s}.xml").decode(); lay,geo,fsz=layout_geo(z,s)
         for key,xf,txt,sp in boxes(xml):
-            g=xf or geo.get(key) or geo.get(("any",key[1]) if key else None)
+            partial=False
+            lg=geo.get(key) or geo.get(("any",key[1]) if key else None)
+            if xf and None in xf:
+                if lg is None: lg=(0,0,0,0)
+                g=tuple(lg[i] if xf[i] is None else xf[i] for i in range(4))
+                probs.append(f"Folie {n} ({lay}) Box {key or '-'}: unvollständige Position auf der Folie {xf} – Platzhalter nur teilweise gesetzt, ergibt {g}")
+                partial=True
+            else:
+                g=xf or lg
             label=f"Folie {n} ({lay}) Box {key or '-'}"
             if g is None:
                 if txt: probs.append(f"{label}: keine Position (weder Folie noch Layout)")
                 continue
             x,y,cx,cy=g
-            if cx==0 or cy==0: probs.append(f"{label}: Breite/Höhe 0 {g} – Platzhalter nur teilweise verschoben?")
+            if (cx==0 or cy==0) and not partial: probs.append(f"{label}: Breite/Höhe 0 {g} – Platzhalter nur teilweise verschoben?")
             if x<0 or y<0 or x+cx>W or y+cy>H: probs.append(f"{label}: ragt über den Folienrand {g}")
-            if txt and cy>0:
+            if txt and cy>0 and not partial:
                 sz=re.search(r'sz="(\d+)"',sp); pt=int(sz.group(1))/100 if sz else (fsz.get(key) or fsz.get(("any",key[1]) if key else None) or 18)
                 cpl=max(1,int(cx/EMU_PT/(pt*0.5)))           # Arial: ~0.5 em per char
                 lines=sum(-(-len(t)//cpl) for t in txt)

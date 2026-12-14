@@ -86,7 +86,9 @@ Für Folien gibt es hier keine Vorlage. Arbeitest du mit einer UniBE-PowerPoint-
    statt eine Spalte aufzuziehen.
 3. Keine Markdown-Zeichen als Text: `*x*` → kursiver Run (`run.font.italic = True`),
    `**x**` → fett, Links als Hyperlink.
-4. Sprechernotizen in der Sprache der Folien. Zitierte Werktitel bleiben in ihrer Sprache.
+4. Sprechernotizen in der Sprache der Folien, ausser die Person verlangt ausdrücklich etwas anderes.
+   Auch wenn eine Vorlage oder ein altes JSON deutsche Notizen enthält: übersetzen. Zitierte Werktitel
+   bleiben in ihrer Sprache.
 5. Platzhalter ohne Inhalt löschen; kein Vorlagentext („Titel A …“, „1. Ebene 20pt.“) stehen lassen.
 
 Nach **jedem** Speichern:
@@ -101,6 +103,7 @@ wenn die Prüfung nichts mehr meldet; bleibt nach zwei Runden etwas übrig, sag 
 | Meldung | Ursache | Behebung |
 |---|---|---|
 | `Breite/Höhe 0` | Platzhalter nur teilweise verschoben | alle vier Werte setzen oder Layout-Position lassen |
+| `unvollständige Position auf der Folie` | nur Grösse (`<a:ext>`) ohne Position gesetzt, oder umgekehrt | alle vier Werte setzen oder die Position ganz dem Layout überlassen |
 | `ragt über den Folienrand` | Position + Grösse grösser als die Folie | innerhalb der Layout-Ränder bleiben |
 | `Text läuft vermutlich über` | zu viel Text für die Box (Schätzung) | kürzen oder auf zwei Folien verteilen, Schrift nicht verkleinern |
 | `Markdown nicht umgewandelt` | `*…*`, `**…**`, `#`, `` `…` ``, `[…](…)` als Text | in Formatierung umwandeln |
