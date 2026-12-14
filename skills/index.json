@@ -2,11 +2,11 @@
   "skills": [
     {
       "name": "unibe-ci",
-      "description": "Erstellt Word-Dokumente (.docx) im Corporate Design der Universität Bern – Briefe und Berichte mit UniBE-Logo, Absender- und Empfängerblock, UB-Formatvorlagen (Arial 10 pt) und Fusszeile. Verwenden, sobald ein Brief, Antrag, Bericht, Gesuch, eine Stellungnahme oder ein anderes Word-Dokument für die Universität Bern, ein Institut, das Walter Benjamin Kolleg oder die Digital Humanities entstehen soll, oder wenn nach \"UniBE-Vorlage\", \"CI der Uni Bern\" oder \"Corporate Design\" gefragt wird. Liefert auch Farben und Logos für andere Formate.",
-      "version": "2026-11-13",
+      "description": "Erstellt Word-Dokumente (.docx) im Corporate Design der Universität Bern – Briefe und Berichte mit UniBE-Logo, Absender- und Empfängerblock, UB-Formatvorlagen (Arial 10 pt) und Fusszeile. Verwenden, sobald ein Brief, Antrag, Bericht, Gesuch, eine Stellungnahme oder ein anderes Word-Dokument für die Universität Bern, ein Institut, das Walter Benjamin Kolleg oder die Digital Humanities entstehen soll, oder wenn nach \"UniBE-Vorlage\", \"CI der Uni Bern\" oder \"Corporate Design\" gefragt wird. Liefert auch Farben und Logos für andere Formate und prüft PowerPoint-Präsentationen (.pptx) vor der Abgabe.",
+      "version": "2026-12-14",
       "zip": "unibe-ci.zip",
-      "sha256": "555b479e59c63d3f80356e1118de66cf17d668b9479aade75b14051d6ff079c2",
-      "size": 109995
+      "sha256": "3246ecf2e9e27b669d5013e74d03e5aaf7a63059faaa0668ffd93e95fd259d68",
+      "size": 113116
     }
   ],
   "programs": [

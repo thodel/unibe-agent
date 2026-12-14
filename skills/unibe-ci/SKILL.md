@@ -1,6 +1,6 @@
 ---
 name: unibe-ci
-description: Erstellt Word-Dokumente (.docx) im Corporate Design der Universität Bern – Briefe und Berichte mit UniBE-Logo, Absender- und Empfängerblock, UB-Formatvorlagen (Arial 10 pt) und Fusszeile. Verwenden, sobald ein Brief, Antrag, Bericht, Gesuch, eine Stellungnahme oder ein anderes Word-Dokument für die Universität Bern, ein Institut, das Walter Benjamin Kolleg oder die Digital Humanities entstehen soll, oder wenn nach "UniBE-Vorlage", "CI der Uni Bern" oder "Corporate Design" gefragt wird. Liefert auch Farben und Logos für andere Formate.
+description: Erstellt Word-Dokumente (.docx) im Corporate Design der Universität Bern – Briefe und Berichte mit UniBE-Logo, Absender- und Empfängerblock, UB-Formatvorlagen (Arial 10 pt) und Fusszeile. Verwenden, sobald ein Brief, Antrag, Bericht, Gesuch, eine Stellungnahme oder ein anderes Word-Dokument für die Universität Bern, ein Institut, das Walter Benjamin Kolleg oder die Digital Humanities entstehen soll, oder wenn nach "UniBE-Vorlage", "CI der Uni Bern" oder "Corporate Design" gefragt wird. Liefert auch Farben und Logos für andere Formate und prüft PowerPoint-Präsentationen (.pptx) vor der Abgabe.
 ---
 
 # UniBE Corporate Design (Word)
@@ -73,6 +73,42 @@ Blöcke in `text`:
   die Person selbst.
 - Schweizer Rechtschreibung: „ss“ statt „ß“, Datum `TT.MM.JJJJ`, Beträge `2040 CHF`.
 - Ändere die Vorlagen in `templates/` nicht. Wenn etwas fehlt, sag es der Person.
+
+## Präsentationen (.pptx): vor der Abgabe prüfen (Pflicht)
+
+Für Folien gibt es hier keine Vorlage. Arbeitest du mit einer UniBE-PowerPoint-Vorlage der Person
+(z. B. mit python-pptx), gilt beim Erzeugen:
+
+1. Nur die Platzhalter des Layouts verwenden. Eine Position nie teilweise ändern: entweder gar
+   nicht oder alle vier Werte (`left`, `top`, `width`, `height`). Nur `shape.width` zu setzen
+   macht die übrigen Werte 0 – die Box landet oben links mit Höhe 0.
+2. Zweispaltige Layouts (zwei `half`-Platzhalter) beide füllen oder ein einspaltiges Layout nehmen,
+   statt eine Spalte aufzuziehen.
+3. Keine Markdown-Zeichen als Text: `*x*` → kursiver Run (`run.font.italic = True`),
+   `**x**` → fett, Links als Hyperlink.
+4. Sprechernotizen in der Sprache der Folien. Zitierte Werktitel bleiben in ihrer Sprache.
+5. Platzhalter ohne Inhalt löschen; kein Vorlagentext („Titel A …“, „1. Ebene 20pt.“) stehen lassen.
+
+Nach **jedem** Speichern:
+
+```bash
+python3 -I ~/.openhands/skills/unibe-ci/scripts/check_pptx.py /projects/folien.pptx
+```
+
+`OK` (Exit 0): fertig. Sonst jede gemeldete Zeile beheben, speichern, erneut prüfen. Erst abgeben,
+wenn die Prüfung nichts mehr meldet; bleibt nach zwei Runden etwas übrig, sag es der Person.
+
+| Meldung | Ursache | Behebung |
+|---|---|---|
+| `Breite/Höhe 0` | Platzhalter nur teilweise verschoben | alle vier Werte setzen oder Layout-Position lassen |
+| `ragt über den Folienrand` | Position + Grösse grösser als die Folie | innerhalb der Layout-Ränder bleiben |
+| `Text läuft vermutlich über` | zu viel Text für die Box (Schätzung) | kürzen oder auf zwei Folien verteilen, Schrift nicht verkleinern |
+| `Markdown nicht umgewandelt` | `*…*`, `**…**`, `#`, `` `…` ``, `[…](…)` als Text | in Formatierung umwandeln |
+| `Vorlagentext stehengeblieben` | Platzhaltertext der Vorlage | füllen oder Platzhalter löschen |
+| `Notizen in anderer Sprache als die Folien` | Notizen und Folien in verschiedenen Sprachen | Notizen in der Folien-Sprache schreiben |
+
+Die Prüfung braucht nur Python (kein python-pptx) und schaut nicht ins Bild: Sag der Person,
+dass sie die Folien in PowerPoint kurz durchsehen soll.
 
 ## Andere Formate (HTML, Grafiken, Folien)
 
