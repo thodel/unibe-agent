@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Skills für die Website packen: skills/<name>.zip und skills/index.json.
+"""Nur noch Hilfsfunktionen (Tabellen in index.html) für scripts/sync_katalog.py.
+
+Früher: Skills für die Website packen: skills/<name>.zip und skills/index.json.
 
     python3 scripts/build_skills.py
 
@@ -59,44 +61,8 @@ def pack(d: Path) -> Path:
 
 
 def main() -> None:
-    entries, old = [], previous()
-    for d in sorted(p for p in SKILLS.iterdir() if (p / "SKILL.md").is_file()):
-        fm = frontmatter(d / "SKILL.md")
-        if fm.get("name") != d.name:
-            raise SystemExit(f"{d}: Ordnername und name: in SKILL.md stimmen nicht überein")
-        z = pack(d)
-        digest = hashlib.sha256(z.read_bytes()).hexdigest()
-        prev = old.get(d.name, {})
-        entries.append({
-            "name": d.name,
-            "description": fm.get("description", ""),
-            "version": prev["version"] if prev.get("sha256") == digest else date.today().isoformat(),
-            "zip": z.name,
-            "sha256": digest,
-            "size": z.stat().st_size,
-        })
-        print(f"{z.relative_to(ROOT)}  {entries[-1]['sha256'][:12]}  {entries[-1]['size']} B")
-    programs = []
-    for meta in sorted(ADDONS.glob("*.json")) if ADDONS.is_dir() else []:
-        m = json.loads(meta.read_text())
-        if m.get("name") != meta.stem:
-            raise SystemExit(f"{meta}: Dateiname und name stimmen nicht überein")
-        z = ADDONS / m["zip"]
-        programs.append({
-            "name": m["name"],
-            "kind": "Programm",
-            "description": m.get("description", ""),
-            "version": m["version"],
-            "platform": m.get("platform", ""),
-            "zip": f"../addons/{z.name}",  # relativ zu skills/index.json
-            "sha256": hashlib.sha256(z.read_bytes()).hexdigest(),
-            "size": z.stat().st_size,
-        })
-        print(f"{z.relative_to(ROOT)}  {programs[-1]['sha256'][:12]}  {programs[-1]['size']} B")
-    (SKILLS / "index.json").write_text(
-        json.dumps({"skills": entries, "programs": programs}, ensure_ascii=False, indent=2) + "\n")
-    render(entries)
-    render_programs(programs)
+    raise SystemExit("Skills werden in DHBern/unibe-openhands gepflegt. Katalog hier mit "
+                     "scripts/sync_katalog.py spiegeln.")
 
 
 def esc(s: str) -> str:
